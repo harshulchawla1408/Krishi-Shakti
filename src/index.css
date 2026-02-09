@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 38 40% 97%;
+    --foreground: 220 25% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 220 25% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 220 25% 12%;
+
+    --primary: 216 72% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 150 55% 32%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 38 25% 93%;
+    --muted-foreground: 220 12% 46%;
+
+    --accent: 24 95% 50%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 18% 87%;
+    --input: 220 18% 87%;
+    --ring: 216 72% 42%;
+
+    --radius: 0.75rem;
+
+    --saffron: 24 95% 50%;
+    --saffron-light: 30 100% 94%;
+    --green-india: 150 55% 32%;
+    --green-india-light: 148 45% 92%;
+    --chakra-blue: 216 72% 42%;
+    --chakra-blue-light: 214 80% 94%;
+
+    --sidebar-background: 220 25% 12%;
+    --sidebar-foreground: 38 25% 93%;
+    --sidebar-primary: 24 95% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 20% 18%;
+    --sidebar-accent-foreground: 38 25% 93%;
+    --sidebar-border: 220 15% 22%;
+    --sidebar-ring: 24 95% 50%;
+  }
+
+  .dark {
+    --background: 220 22% 8%;
+    --foreground: 38 25% 95%;
+
+    --card: 220 22% 11%;
+    --card-foreground: 38 25% 95%;
+
+    --popover: 220 22% 11%;
+    --popover-foreground: 38 25% 95%;
+
+    --primary: 216 72% 52%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 150 50% 38%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 220 18% 16%;
+    --muted-foreground: 220 12% 58%;
+
+    --accent: 24 90% 54%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 62% 30%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 18%;
+    --input: 220 15% 18%;
+    --ring: 216 72% 52%;
+
+    --saffron: 24 90% 54%;
+    --saffron-light: 30 40% 18%;
+    --green-india: 150 50% 38%;
+    --green-india-light: 148 30% 16%;
+    --chakra-blue: 216 72% 52%;
+    --chakra-blue-light: 214 40% 18%;
+
+    --sidebar-background: 220 22% 8%;
+    --sidebar-foreground: 38 25% 95%;
+    --sidebar-primary: 24 90% 54%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 220 18% 16%;
+    --sidebar-accent-foreground: 38 25% 95%;
+    --sidebar-border: 220 15% 18%;
+    --sidebar-ring: 24 90% 54%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+
+  h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+  }
+}
+
+@layer utilities {
+  .tricolor-gradient {
+    background: linear-gradient(135deg, hsl(var(--saffron)), hsl(var(--chakra-blue)), hsl(var(--green-india)));
+  }
+
+  .tricolor-border {
+    border-image: linear-gradient(90deg, hsl(var(--saffron)), hsl(var(--chakra-blue)), hsl(var(--green-india))) 1;
+  }
+
+  .text-gradient-tricolor {
+    background: linear-gradient(135deg, hsl(var(--saffron)), hsl(var(--chakra-blue)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .stat-card-saffron {
+    background: linear-gradient(135deg, hsl(var(--saffron-light)), hsl(var(--card)));
+    border-left: 4px solid hsl(var(--saffron));
+  }
+
+  .stat-card-green {
+    background: linear-gradient(135deg, hsl(var(--green-india-light)), hsl(var(--card)));
+    border-left: 4px solid hsl(var(--green-india));
+  }
+
+  .stat-card-blue {
+    background: linear-gradient(135deg, hsl(var(--chakra-blue-light)), hsl(var(--card)));
+    border-left: 4px solid hsl(var(--chakra-blue));
+  }
+
+  .india-flag-bar {
+    height: 4px;
+    background: linear-gradient(90deg, 
+      hsl(var(--saffron)) 0%, hsl(var(--saffron)) 33.33%, 
+      hsl(0 0% 95%) 33.33%, hsl(0 0% 95%) 66.66%, 
+      hsl(var(--green-india)) 66.66%, hsl(var(--green-india)) 100%
+    );
+  }
+}
