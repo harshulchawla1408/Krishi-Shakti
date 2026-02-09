@@ -70,12 +70,11 @@ const About = () => {
                 <div className="flex gap-4 pb-8 relative">
                   <div className="flex flex-col items-center">
                     <div className="w-10 h-10 rounded-full bg-primary flex items-center justify-center text-primary-foreground text-xs font-bold shrink-0">
-                      {item.year.slice(2)}
+                      {item.year}
                     </div>
                     {i < timeline.length - 1 && <div className="w-0.5 flex-1 bg-border mt-2" />}
                   </div>
                   <div className="pt-1">
-                    <span className="text-xs text-accent font-semibold">{item.year}</span>
                     <h3 className="font-semibold text-foreground">{item.title}</h3>
                     <p className="text-sm text-muted-foreground">{item.desc}</p>
                   </div>
