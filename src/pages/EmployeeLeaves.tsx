@@ -30,6 +30,7 @@ const EmployeeLeaves = () => {
   const navigate = useNavigate();
   const { toast } = useToast();
   const [employeeId, setEmployeeId] = useState<string | null>(null);
+  const [employeeProfile, setEmployeeProfile] = useState<any>(null);
   const [leaves, setLeaves] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [applyOpen, setApplyOpen] = useState(false);
@@ -48,9 +49,12 @@ const EmployeeLeaves = () => {
   const fetchData = useCallback(async () => {
     if (!user) return;
     setLoading(true);
-    const { data: emp } = await supabase.from("employees").select("id").eq("user_id", user.id).maybeSingle();
+    // Fetch employee and profile
+    const { data: emp } = await supabase.from("employees").select("id, user_id, employee_id, department").eq("user_id", user.id).maybeSingle();
     if (!emp) { setLoading(false); return; }
     setEmployeeId(emp.id);
+    const { data: profile } = await supabase.from("profiles").select("id, name").eq("id", emp.user_id).maybeSingle();
+    setEmployeeProfile({ ...emp, name: profile?.name ?? "" });
     const { data: leavesData } = await supabase.from("employee_leaves").select("*").eq("employee_id", emp.id).order("created_at", { ascending: false });
     setLeaves(leavesData ?? []);
     setLoading(false);
@@ -92,7 +96,19 @@ const EmployeeLeaves = () => {
 
   return (
     <div className="container py-10 max-w-4xl">
-      <Button variant="ghost" size="sm" onClick={() => navigate("/my-employee-profile")} className="mb-4"><ArrowLeft className="mr-2 h-4 w-4" /> Back to Profile</Button>
+      <Button variant="ghost" size="sm" onClick={() => navigate("/employee-profile")} className="mb-4"><ArrowLeft className="mr-2 h-4 w-4" /> Back to Profile</Button>
+
+      {/* Employee Info */}
+      {employeeProfile && (
+        <Card className="p-4 mb-6">
+          <div className="flex flex-col sm:flex-row items-center gap-4">
+            <div className="flex-1">
+              <div className="font-semibold text-lg text-foreground">{employeeProfile.name}</div>
+              <div className="text-sm text-muted-foreground">{employeeProfile.employee_id} • {employeeProfile.department}</div>
+            </div>
+          </div>
+        </Card>
+      )}
 
       <div className="flex items-center justify-between mb-6">
         <h1 className="font-display text-2xl font-bold text-foreground">My Leaves</h1>

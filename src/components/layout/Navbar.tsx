@@ -43,7 +43,7 @@ const Navbar = () => {
               </Link>
             ))}
             {isEmployee && !isAdmin && (
-              <Link to="/my-employee-profile"
+              <Link to="/employee-profile"
                 className={`px-3 py-2 rounded-md text-sm font-medium transition-colors hover:bg-muted ${location.pathname.startsWith("/my-employee-profile") || location.pathname.startsWith("/employee") ? "text-primary bg-primary/5" : "text-muted-foreground"}`}>
                 My Profile
               </Link>
@@ -86,7 +86,7 @@ const Navbar = () => {
               </Link>
             ))}
             {isEmployee && !isAdmin && (
-              <Link to="/my-employee-profile" onClick={() => setOpen(false)}
+              <Link to="/employee-profile" onClick={() => setOpen(false)}
                 className="block px-6 py-3 text-sm font-medium transition-colors hover:bg-muted text-muted-foreground">
                 My Employee Profile
               </Link>

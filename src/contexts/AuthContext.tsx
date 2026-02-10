@@ -31,7 +31,13 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
           .eq("user_id", userId);
         const roles = (data ?? []).map((r: any) => r.role);
         setIsAdmin(roles.includes("admin"));
-        setIsEmployee(roles.includes("employee"));
+        // Check employees table for employee access
+        const { data: emp } = await supabase
+          .from("employees")
+          .select("id")
+          .eq("user_id", userId)
+          .maybeSingle();
+        setIsEmployee(!!emp);
       } catch {
         setIsAdmin(false);
         setIsEmployee(false);

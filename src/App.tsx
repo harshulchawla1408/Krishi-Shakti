@@ -20,6 +20,7 @@ import Dashboard from "./pages/Dashboard";
 import EmployeeProfile from "./pages/EmployeeProfile";
 import EmployeeAttendance from "./pages/EmployeeAttendance";
 import EmployeeLeaves from "./pages/EmployeeLeaves";
+import EmployeeDashboard from "./pages/EmployeeDashboard";
 import AdminDashboard from "./pages/admin/AdminDashboard";
 import AdminProducts from "./pages/admin/AdminProducts";
 import AdminOrders from "./pages/admin/AdminOrders";
@@ -76,9 +77,10 @@ const App = () => (
                     <Route path="/cart" element={<Cart />} />
                     <Route path="/checkout" element={<Checkout />} />
                     <Route path="/dashboard" element={<Dashboard />} />
-                    <Route path="/my-employee-profile" element={<EmployeeProfile />} />
-                    <Route path="/employee/attendance" element={<EmployeeAttendance />} />
-                    <Route path="/employee/leaves" element={<EmployeeLeaves />} />
+                    <Route path="/employee-dashboard" element={<EmployeeDashboard />} />
+                    <Route path="/employee-profile" element={<EmployeeProfile />} />
+                    <Route path="/employee-attendance" element={<EmployeeAttendance />} />
+                    <Route path="/employee-leaves" element={<EmployeeLeaves />} />
                     <Route path="*" element={<NotFound />} />
                   </Routes>
                 </Layout>

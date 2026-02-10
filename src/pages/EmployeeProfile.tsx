@@ -53,7 +53,9 @@ const EmployeeProfile = () => {
 
   return (
     <div className="container py-10 max-w-3xl">
-      <Button variant="ghost" size="sm" onClick={() => navigate("/dashboard")} className="mb-4"><ArrowLeft className="mr-2 h-4 w-4" /> Back to Dashboard</Button>
+      <div className="flex flex-wrap gap-2 mb-4">
+        <Button variant="ghost" size="sm" onClick={() => navigate("/employee-dashboard")}><ArrowLeft className="mr-2 h-4 w-4" /> Back to Dashboard</Button>
+      </div>
       <Card className="overflow-hidden">
         <div className="india-flag-bar" />
         <div className="p-6 sm:p-8">
@@ -74,8 +76,8 @@ const EmployeeProfile = () => {
               {(profile?.phone || profile?.address) && (<><Separator className="my-4" /><div className="grid grid-cols-1 sm:grid-cols-2 gap-4">{profile?.phone && <div><p className="text-xs text-muted-foreground">Phone</p><p className="text-sm font-medium text-foreground">{profile.phone}</p></div>}{profile?.address && <div><p className="text-xs text-muted-foreground">Address</p><p className="text-sm font-medium text-foreground">{profile.address}</p></div>}</div></>)}
               <Separator className="my-4" />
               <div className="flex gap-3">
-                <Link to="/employee/attendance"><Button variant="outline" size="sm"><ClipboardCheck className="mr-2 h-4 w-4" /> My Attendance</Button></Link>
-                <Link to="/employee/leaves"><Button variant="outline" size="sm"><CalendarOff className="mr-2 h-4 w-4" /> My Leaves</Button></Link>
+                <Link to="/employee-attendance"><Button variant="outline" size="sm"><ClipboardCheck className="mr-2 h-4 w-4" /> My Attendance</Button></Link>
+                <Link to="/employee-leaves"><Button variant="outline" size="sm"><CalendarOff className="mr-2 h-4 w-4" /> My Leaves</Button></Link>
               </div>
             </div>
           </div>

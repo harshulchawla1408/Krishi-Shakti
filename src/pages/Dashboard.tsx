@@ -71,11 +71,27 @@ const Dashboard = () => {
     setSaving(false);
   };
 
+  const [isEmployee, setIsEmployee] = useState(false);
+
+  useEffect(() => {
+    if (!user) return;
+    (async () => {
+      const { data: emp } = await supabase.from("employees").select("user_id").eq("user_id", user.id).maybeSingle();
+      setIsEmployee(!!emp && emp.user_id === user.id);
+    })();
+  }, [user]);
+
   if (authLoading || !user) return null;
 
   return (
     <div className="container py-10">
       <h1 className="font-display text-3xl font-bold text-foreground mb-8">My Dashboard</h1>
+
+      {isEmployee && (
+        <div className="mb-6">
+          <Button variant="outline" onClick={() => navigate("/employee-dashboard")}>Go to Employee Dashboard</Button>
+        </div>
+      )}
 
       <div className="grid lg:grid-cols-3 gap-8">
         {/* Profile */}
